@@ -20,20 +20,23 @@ Una API de D&D que va a consumir un front aparte, que está haciendo otra person
 
 ## Estado actual (8 de diciembre de 2026)
 - Tabla `Users`: Id, Name, Email, Password (hash), IsAdmin, UsePassport, CreatedDate, UpdatedDate, DeletedDate.
-- `PrincipalController`:
-  - `POST /Principal/user`: crea un usuario.
-  - `GET /Principal/user/{id}`: devuelve un usuario.
-  - `GET /Principal/user`: lista todos los usuarios.
+- Autenticación con JWT (PR 2):
+  - `POST /auth/register`: crea un usuario. Devuelve 201, o 409 si el email ya existe, o 400 si los datos no son válidos.
+  - `POST /auth/login`: devuelve `{ token, expiresAt, user }`, o 401 si los datos son incorrectos.
+  - `GET /auth/me`: devuelve tu propio usuario (requiere token).
+  - `GET /principal/user/{id}`: requiere token. Devuelve 404 si el usuario no existe.
+  - `GET /principal/user`: solo para admin.
+- El front manda el token en el header `Authorization: Bearer <token>`.
+- Configuración:
+  - `Jwt:Key`: en desarrollo está en `appsettings.Development.json`. En producción va por variable de entorno `Jwt__Key`, con un mínimo de 32 caracteres.
+  - `Cors:AllowedOrigins`: la URL del front todavía no está definida. En desarrollo se permite localhost.
+- `Email` es único (`nvarchar(256)`) y `Name` es `nvarchar(100)`. Los emails se guardan en minúsculas.
+- `UsePassport` queda reservado para el login con Google a futuro.
 - `PasswordHasher`: PBKDF2 con SHA512, 210k iteraciones y salt. Está bien hecho, se mantiene.
 
-### Pendientes y problemas conocidos
-- (Resuelto en la branch `claude/project-thread-l95dk4`) Se agregó `.gitignore` y se sacaron `bin/`, `obj/`, `.vs/` y `*.csproj.user` del repo.
-- No hay login ni JWT, y no se llama a `UseAuthentication`.
-- El email no es único. Además es `nvarchar(max)`, así que no se le puede poner un índice.
-- `GET user/{id}` falla con un id que no existe, en lugar de devolver 404.
-- `GET user` muestra a todos los usuarios sin pedir autenticación.
-- No hay CORS configurado para el front.
-- No está claro para qué sirve `UsePassport`.
+### Pendientes
+- Definir la URL del front para CORS en producción.
+- Login con Google (a futuro). Para eso conviene agregar `ExternalProvider` y `ExternalId`, y que `Password` pueda ser null.
 
 ## Hechizos: el JSON
 - Archivo: `All-spells-ES.json`, en los archivos del proyecto. Todavía no está en el repo.
@@ -91,6 +94,6 @@ Una API de D&D que va a consumir un front aparte, que está haciendo otra person
 
 ## Orden de trabajo propuesto
 1. ~~Limpieza: `.gitignore` y borrar los artefactos de compilación del repo.~~ Hecho.
-2. Autenticación: login con JWT, email único, validaciones, CORS y corregir los errores de arriba.
+2. ~~Autenticación: login con JWT, email único, validaciones, CORS y corrección de errores.~~ Hecho en el PR 2.
 3. Hechizos: entidades, migración, seeder y endpoints de lectura con filtros.
 4. Personajes.

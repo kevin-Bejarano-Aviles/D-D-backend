@@ -1,11 +1,12 @@
-﻿using D_DProyect.Dtos.User;
 using D_DProyect.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D_DProyect.Controllers
 {
     [ApiController]
     [Route("[controller]")]
+    [Authorize]
     public class PrincipalController : ControllerBase
     {
         private readonly IUserServices _userServices;
@@ -23,20 +24,12 @@ namespace D_DProyect.Controllers
             return Ok(user);
         }
 
-        [HttpPost("user")]
-        public async Task<ActionResult> RegistrarUser(UserRequestDTO userRequestDTO)
-        {
-            var user = await _userServices.CreateUser(userRequestDTO);
-
-            return Ok(user);
-        }
-
+        [Authorize(Roles = "Admin")]
         [HttpGet("user")]
         public async Task<ActionResult> GetAllUsers()
         {
             var users = await _userServices.GetAll();
             return Ok(users);
         }
-        
     }
 }
