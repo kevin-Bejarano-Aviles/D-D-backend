@@ -1,0 +1,44 @@
+[
+  {
+    "ContainingType": "D_DProyect.Controllers.PrincipalController",
+    "Method": "RegistrarUser",
+    "RelativePath": "Principal/user",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userRequestDTO",
+        "Type": "D_DProyect.Dtos.User.UserRequestDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "D_DProyect.Controllers.PrincipalController",
+    "Method": "GetAllUsers",
+    "RelativePath": "Principal/user",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "D_DProyect.Controllers.PrincipalController",
+    "Method": "GetUser",
+    "RelativePath": "Principal/user/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

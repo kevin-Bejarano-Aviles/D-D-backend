@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "strictness": "strict",
+    "allow": [
+      "Bash(cd \"C:\\Proyectos\\D&DProyect\" && Get-ChildItem -Force | Select-Object Name, @{Name=\"Type\";Expression={if($_.PSIsContainer){\"DIR\"}else{\"FILE\"}}})",
+      "Bash(find . -name \"*.cs\" -type f)",
+      "Bash(find . -maxdepth 2 -name \"*.json\" -o -name \"Dockerfile\" -o -name \".gitignore\")",
+      "Bash(echo *)",
+      "Bash(find . -maxdepth 1 \\( -name \"Makefile\" -o -name \"*.sh\" -o -name \"*.bat\" -o -name \"*.ps1\" \\))",
+      "Bash(cd 'C:/Proyectos/D&DProyect/D&DProyect')",
+      "Bash(find . -name \"launchSettings.json\" -o -name \"Properties\" -type d)",
+      "Bash(find . -maxdepth 2 -name \".gitignore\" -o -name \"AGENTS*\" -o -name \"README*\")",
+      "Bash(head *)",
+      "Bash(cd 'C:/Proyectos/D&DProyect/D&DProyect/Dtos/User')",
+      "Bash(find . -name \"*.cs\")",
+      "Bash(powershell.exe *)"
+    ]
+  }
+}

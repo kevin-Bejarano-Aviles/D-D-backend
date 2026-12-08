@@ -1,0 +1,6 @@
+@D_DProyect_HostAddress = http://localhost:5219
+
+GET {{D_DProyect_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
