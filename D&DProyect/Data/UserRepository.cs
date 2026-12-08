@@ -1,4 +1,4 @@
-﻿using D_DProyect.Domain;
+using D_DProyect.Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace D_DProyect.Data
@@ -19,9 +19,19 @@ namespace D_DProyect.Data
             return user;
         }
 
-        public async Task<User> GetById(int id)
+        public async Task<User?> GetById(int id)
         {
             return await _context.Users.FindAsync(id);
+        }
+
+        public async Task<User?> GetByEmail(string email)
+        {
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+        }
+
+        public async Task<bool> EmailExists(string email)
+        {
+            return await _context.Users.AnyAsync(u => u.Email == email);
         }
 
         public async Task<IList<User>> GetAll()

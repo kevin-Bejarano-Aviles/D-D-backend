@@ -1,6 +1,31 @@
-@D_DProyect_HostAddress = http://localhost:5219
+@host = http://localhost:5219
 
-GET {{D_DProyect_HostAddress}}/weatherforecast/
-Accept: application/json
+### Registrar usuario
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Kevin",
+  "email": "kevin@example.com",
+  "password": "Contraseña123"
+}
+
+### Login (copiá el token de la respuesta en @token)
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "kevin@example.com",
+  "password": "Contraseña123"
+}
 
 ###
+@token = pegar-token-aca
+
+### Mi usuario
+GET {{host}}/auth/me
+Authorization: Bearer {{token}}
+
+### Usuario por id
+GET {{host}}/principal/user/1
+Authorization: Bearer {{token}}
