@@ -11,6 +11,10 @@ Una API de D&D que va a consumir un front aparte, que está haciendo otra person
 ## Reglas de trabajo
 - Todo en español.
 - Antes de cambiar código o documentación, mostrar qué se va a cambiar y cómo, y esperar el visto bueno.
+- Si Kevin dice que un punto lo quiere hacer él, no se toca ese código: se le explica qué hacer y por qué.
+- **Colección de Postman:** cada endpoint nuevo o modificado se agrega o se actualiza en `docs/postman/DnD-API.postman_collection.json`, con descripción, body de ejemplo, códigos de respuesta y ejemplos de respuesta.
+  - Si Kevin abre un PR que agrega o cambia endpoints y no actualizó la colección, Claude la actualiza en ese mismo PR. No abre otro PR.
+  - Los endpoints que todavía no existen van en la carpeta "(pendiente)", marcados con ⚠️. Cuando se implementan, se pasan a su carpeta normal y se les saca la marca.
 
 ## Stack
 - ASP.NET Core (.NET 10), con controladores y Newtonsoft.Json.
@@ -37,6 +41,11 @@ Una API de D&D que va a consumir un front aparte, que está haciendo otra person
 ### Pendientes
 - Definir la URL del front para CORS en producción.
 - Login con Google (a futuro). Para eso conviene agregar `ExternalProvider` y `ExternalId`, y que `Password` pueda ser null.
+
+## Documentación
+- `docs/guia-swagger-y-hechizos.md`: guía paso a paso para que Kevin agregue Swagger UI y los hechizos.
+- `docs/postman/DnD-API.postman_collection.json`: colección de Postman. El login guarda el token solo. Variables: `baseUrl`, `token`, `userId` y `spellId`.
+- Swagger: hoy solo existe el documento `/openapi/v1.json`, sin la interfaz visual. La interfaz la agrega Kevin siguiendo la Parte A de la guía.
 
 ## Hechizos: el JSON
 - Archivo: `All-spells-ES.json`, en los archivos del proyecto. Todavía no está en el repo.
@@ -95,5 +104,5 @@ Una API de D&D que va a consumir un front aparte, que está haciendo otra person
 ## Orden de trabajo propuesto
 1. ~~Limpieza: `.gitignore` y borrar los artefactos de compilación del repo.~~ Hecho.
 2. ~~Autenticación: login con JWT, email único, validaciones, CORS y corrección de errores.~~ Hecho en el PR 2.
-3. Hechizos: entidades, migración, seeder y endpoints de lectura con filtros.
+3. Swagger UI y hechizos: entidades, migración, seeder y endpoints de lectura con filtros. **Los hace Kevin**, siguiendo la guía.
 4. Personajes.
