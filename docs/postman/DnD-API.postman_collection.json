@@ -1,0 +1,722 @@
+{
+  "info": {
+    "name": "D&D API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Documentación de la API de D&D.\n\n## Cómo usarla\n1. Importá este archivo en Postman (**Import** → elegí el archivo).\n2. Si tu API corre en otro puerto, cambiá la variable `baseUrl` en la pestaña **Variables** de la colección.\n3. Ejecutá **Auth → Registrar usuario** (una sola vez) y después **Auth → Login**.\n4. El login guarda el token en la variable `token`. Todos los requests lo mandan solos como `Authorization: Bearer {{token}}`.\n\n## Variables\n- `baseUrl`: URL de la API (por defecto `http://localhost:5219`).\n- `token`: lo completa el login.\n- `userId`: lo completan el registro y el login.\n- `spellId`: id de hechizo para probar el detalle.\n\n## Códigos de error comunes\n- `400`: datos inválidos. El body trae `errors` con el detalle por campo.\n- `401`: falta el token, o venció o no es válido.\n- `403`: tenés token pero no tenés permiso (por ejemplo, no sos admin).\n- `404`: no existe el recurso.\n- `409`: conflicto (por ejemplo, un email repetido).\n\nCada request tiene ejemplos de respuesta guardados (desplegá el request y mirá **Examples**)."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5219"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+    {
+      "key": "spellId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "description": "Registro, login y usuario actual.",
+      "item": [
+        {
+          "name": "Registrar usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Crea un usuario nuevo. **No requiere token.**\n\n**Validaciones**\n- `name`: obligatorio, de 2 a 100 caracteres.\n- `email`: obligatorio, con formato válido y hasta 256 caracteres. Se guarda en minúsculas.\n- `password`: obligatorio, de 8 a 128 caracteres.\n\n**Respuestas**\n- `201 Created`: el usuario creado (sin contraseña). El header `Location` apunta a `/Principal/user/{id}`.\n- `400 Bad Request`: los datos no son válidos.\n- `409 Conflict`: el email ya está registrado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kevin\",\n  \"email\": \"kevin@example.com\",\n  \"password\": \"Contraseña123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "201 - Creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Crea un usuario nuevo. **No requiere token.**\n\n**Validaciones**\n- `name`: obligatorio, de 2 a 100 caracteres.\n- `email`: obligatorio, con formato válido y hasta 256 caracteres. Se guarda en minúsculas.\n- `password`: obligatorio, de 8 a 128 caracteres.\n\n**Respuestas**\n- `201 Created`: el usuario creado (sin contraseña). El header `Location` apunta a `/Principal/user/{id}`.\n- `400 Bad Request`: los datos no son válidos.\n- `409 Conflict`: el email ya está registrado.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Kevin\",\n  \"email\": \"kevin@example.com\",\n  \"password\": \"Contraseña123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"userName\": \"Kevin\",\n  \"email\": \"kevin@example.com\",\n  \"isAdmin\": false\n}"
+            },
+            {
+              "name": "409 - Email repetido",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Crea un usuario nuevo. **No requiere token.**\n\n**Validaciones**\n- `name`: obligatorio, de 2 a 100 caracteres.\n- `email`: obligatorio, con formato válido y hasta 256 caracteres. Se guarda en minúsculas.\n- `password`: obligatorio, de 8 a 128 caracteres.\n\n**Respuestas**\n- `201 Created`: el usuario creado (sin contraseña). El header `Location` apunta a `/Principal/user/{id}`.\n- `400 Bad Request`: los datos no son válidos.\n- `409 Conflict`: el email ya está registrado.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Kevin\",\n  \"email\": \"kevin@example.com\",\n  \"password\": \"Contraseña123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"El email ya está registrado.\"\n}"
+            },
+            {
+              "name": "400 - Datos inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Crea un usuario nuevo. **No requiere token.**\n\n**Validaciones**\n- `name`: obligatorio, de 2 a 100 caracteres.\n- `email`: obligatorio, con formato válido y hasta 256 caracteres. Se guarda en minúsculas.\n- `password`: obligatorio, de 8 a 128 caracteres.\n\n**Respuestas**\n- `201 Created`: el usuario creado (sin contraseña). El header `Location` apunta a `/Principal/user/{id}`.\n- `400 Bad Request`: los datos no son válidos.\n- `409 Conflict`: el email ya está registrado.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Kevin\",\n  \"email\": \"kevin@example.com\",\n  \"password\": \"Contraseña123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"type\": \"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\n  \"title\": \"One or more validation errors occurred.\",\n  \"status\": 400,\n  \"errors\": {\n    \"Email\": [\n      \"The Email field is not a valid e-mail address.\"\n    ],\n    \"Password\": [\n      \"The field Password must be a string with a minimum length of 8 and a maximum length of 128.\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('userId', pm.response.json().id);",
+                  "}",
+                  "pm.test('201 o 409', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Devuelve un token JWT. **No requiere token.**\n\nEste request **guarda el token solo** en la variable `token` de la colección. Todos los demás requests lo usan automáticamente.\n\nEl token dura 60 minutos (`Jwt:ExpirationMinutes`). Si recibís un 401 en otro endpoint, volvé a ejecutar el login.\n\n**Respuestas**\n- `200 OK`: devuelve `{ token, expiresAt, user }`.\n- `401 Unauthorized`: el email o la contraseña son incorrectos. Es el mismo mensaje en los dos casos, a propósito.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"kevin@example.com\",\n  \"password\": \"Contraseña123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Devuelve un token JWT. **No requiere token.**\n\nEste request **guarda el token solo** en la variable `token` de la colección. Todos los demás requests lo usan automáticamente.\n\nEl token dura 60 minutos (`Jwt:ExpirationMinutes`). Si recibís un 401 en otro endpoint, volvé a ejecutar el login.\n\n**Respuestas**\n- `200 OK`: devuelve `{ token, expiresAt, user }`.\n- `401 Unauthorized`: el email o la contraseña son incorrectos. Es el mismo mensaje en los dos casos, a propósito.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"kevin@example.com\",\n  \"password\": \"Contraseña123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"expiresAt\": \"2026-12-09T01:00:00Z\",\n  \"user\": {\n    \"id\": 1,\n    \"userName\": \"Kevin\",\n    \"email\": \"kevin@example.com\",\n    \"isAdmin\": false\n  }\n}"
+            },
+            {
+              "name": "401 - Credenciales incorrectas",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Devuelve un token JWT. **No requiere token.**\n\nEste request **guarda el token solo** en la variable `token` de la colección. Todos los demás requests lo usan automáticamente.\n\nEl token dura 60 minutos (`Jwt:ExpirationMinutes`). Si recibís un 401 en otro endpoint, volvé a ejecutar el login.\n\n**Respuestas**\n- `200 OK`: devuelve `{ token, expiresAt, user }`.\n- `401 Unauthorized`: el email o la contraseña son incorrectos. Es el mismo mensaje en los dos casos, a propósito.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"kevin@example.com\",\n  \"password\": \"Contraseña123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"message\": \"Email o contraseña incorrectos.\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login OK', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.collectionVariables.set('token', data.token);",
+                  "    pm.collectionVariables.set('userId', data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mi usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Devuelve el usuario dueño del token. **Requiere token.**\n\n- `200 OK`: devuelve el usuario.\n- `401 Unauthorized`: falta el token, o venció o no es válido."
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Devuelve el usuario dueño del token. **Requiere token.**\n\n- `200 OK`: devuelve el usuario.\n- `401 Unauthorized`: falta el token, o venció o no es válido."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"userName\": \"Kevin\",\n  \"email\": \"kevin@example.com\",\n  \"isAdmin\": false\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "description": "Endpoints de `PrincipalController`. Todos requieren token.",
+      "item": [
+        {
+          "name": "Usuario por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/principal/user/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "principal",
+                "user",
+                "{{userId}}"
+              ]
+            },
+            "description": "Devuelve un usuario por id. **Requiere token.**\n\n- `200 OK`\n- `401 Unauthorized`: no mandaste token.\n- `404 Not Found`: no existe un usuario con ese id."
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/principal/user/{{userId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "principal",
+                    "user",
+                    "{{userId}}"
+                  ]
+                },
+                "description": "Devuelve un usuario por id. **Requiere token.**\n\n- `200 OK`\n- `401 Unauthorized`: no mandaste token.\n- `404 Not Found`: no existe un usuario con ese id."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"userName\": \"Kevin\",\n  \"email\": \"kevin@example.com\",\n  \"isAdmin\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar usuarios (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/principal/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "principal",
+                "user"
+              ]
+            },
+            "description": "Lista todos los usuarios. **Requiere token de un usuario admin** (`IsAdmin = 1` en la base).\n\n- `200 OK`\n- `401 Unauthorized`: no mandaste token.\n- `403 Forbidden`: tu usuario no es admin."
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/principal/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "principal",
+                    "user"
+                  ]
+                },
+                "description": "Lista todos los usuarios. **Requiere token de un usuario admin** (`IsAdmin = 1` en la base).\n\n- `200 OK`\n- `401 Unauthorized`: no mandaste token.\n- `403 Forbidden`: tu usuario no es admin."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"userName\": \"Kevin\",\n    \"email\": \"kevin@example.com\",\n    \"isAdmin\": false\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hechizos (pendiente)",
+      "description": "⚠️ Todavía no están implementados. Es el diseño propuesto, para que el front sepa qué esperar.",
+      "item": [
+        {
+          "name": "Listar hechizos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/spells?",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "spells"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "fire",
+                  "disabled": true,
+                  "description": "Búsqueda parcial por nombre"
+                },
+                {
+                  "key": "level",
+                  "value": "1",
+                  "disabled": true,
+                  "description": "0-9"
+                },
+                {
+                  "key": "school",
+                  "value": "A",
+                  "disabled": true,
+                  "description": "A C D E I N T V"
+                },
+                {
+                  "key": "sort",
+                  "value": "name",
+                  "disabled": true,
+                  "description": "name | level"
+                }
+              ]
+            },
+            "description": "⚠️ **PENDIENTE: este endpoint todavía no existe.** Es el diseño propuesto en `guia-swagger-y-hechizos.md`. Si al implementarlo cambiás algo, actualizalo acá.\n\nDevuelve la lista liviana (sin descripción) para el panel izquierdo del front.\n\n**Filtros (todos opcionales, activalos en Params)**\n- `name`: búsqueda parcial por nombre.\n- `level`: de 0 a 9 (0 = truco).\n- `school`: código de escuela (A, C, D, E, I, N, T, V).\n- `sort`: `name` (por defecto) o `level`."
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/spells?",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "spells"
+                  ],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "fire",
+                      "disabled": true,
+                      "description": "Búsqueda parcial por nombre"
+                    },
+                    {
+                      "key": "level",
+                      "value": "1",
+                      "disabled": true,
+                      "description": "0-9"
+                    },
+                    {
+                      "key": "school",
+                      "value": "A",
+                      "disabled": true,
+                      "description": "A C D E I N T V"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "name",
+                      "disabled": true,
+                      "description": "name | level"
+                    }
+                  ]
+                },
+                "description": "⚠️ **PENDIENTE: este endpoint todavía no existe.** Es el diseño propuesto en `guia-swagger-y-hechizos.md`. Si al implementarlo cambiás algo, actualizalo acá.\n\nDevuelve la lista liviana (sin descripción) para el panel izquierdo del front.\n\n**Filtros (todos opcionales, activalos en Params)**\n- `name`: búsqueda parcial por nombre.\n- `level`: de 0 a 9 (0 = truco).\n- `school`: código de escuela (A, C, D, E, I, N, T, V).\n- `sort`: `name` (por defecto) o `level`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 2,\n    \"name\": \"Absorb Elements\",\n    \"level\": 1,\n    \"school\": \"Abjuración\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Acid Splash\",\n    \"level\": 0,\n    \"school\": \"Conjuración\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Detalle de hechizo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/spells/{{spellId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "spells",
+                "{{spellId}}"
+              ]
+            },
+            "description": "⚠️ **PENDIENTE: este endpoint todavía no existe.** Es el diseño propuesto en `guia-swagger-y-hechizos.md`. Si al implementarlo cambiás algo, actualizalo acá.\n\nDevuelve el detalle completo, con la descripción.\n\n`description` y `higherLevels` vienen como JSON (no como string), con la misma estructura que el `All-spells-ES.json` que usa hoy el front. Las etiquetas `{@damage ...}` se mandan tal cual.\n\n- `200 OK`\n- `404 Not Found`"
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/spells/{{spellId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "spells",
+                    "{{spellId}}"
+                  ]
+                },
+                "description": "⚠️ **PENDIENTE: este endpoint todavía no existe.** Es el diseño propuesto en `guia-swagger-y-hechizos.md`. Si al implementarlo cambiás algo, actualizalo acá.\n\nDevuelve el detalle completo, con la descripción.\n\n`description` y `higherLevels` vienen como JSON (no como string), con la misma estructura que el `All-spells-ES.json` que usa hoy el front. Las etiquetas `{@damage ...}` se mandan tal cual.\n\n- `200 OK`\n- `404 Not Found`"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 2,\n  \"name\": \"Absorb Elements\",\n  \"level\": 1,\n  \"school\": \"Abjuración\",\n  \"castingTime\": \"1 reacción\",\n  \"range\": \"Personal\",\n  \"components\": \"S\",\n  \"duration\": \"1 ronda\",\n  \"concentration\": false,\n  \"ritual\": false,\n  \"description\": [\n    \"El conjuro captura parte de la energía entrante, reduciendo su efecto sobre ti y almacenándola para tu próximo ataque cuerpo a cuerpo. [...] el objetivo recibe {@damage 1d6} de daño adicional del tipo desencadenante, y el conjuro termina.\"\n  ],\n  \"higherLevels\": [\n    {\n      \"type\": \"entries\",\n      \"name\": \"En niveles superiores\",\n      \"entries\": [\n        \"Cuando lanzas este conjuro usando un espacio de conjuro de nivel 2 o superior, el daño adicional aumenta en {@scaledamage 1d6|1-9|1d6} por cada nivel de espacio por encima de 1.\"\n      ]\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar escuelas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schools",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schools"
+              ]
+            },
+            "description": "⚠️ **PENDIENTE: este endpoint todavía no existe.** Es el diseño propuesto en `guia-swagger-y-hechizos.md`. Si al implementarlo cambiás algo, actualizalo acá.\n\n(Opcional) Lista las escuelas para el filtro del front."
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/schools",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "schools"
+                  ]
+                },
+                "description": "⚠️ **PENDIENTE: este endpoint todavía no existe.** Es el diseño propuesto en `guia-swagger-y-hechizos.md`. Si al implementarlo cambiás algo, actualizalo acá.\n\n(Opcional) Lista las escuelas para el filtro del front."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"code\": \"A\",\n    \"name\": \"Abjuración\"\n  },\n  {\n    \"id\": 2,\n    \"code\": \"C\",\n    \"name\": \"Conjuración\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
