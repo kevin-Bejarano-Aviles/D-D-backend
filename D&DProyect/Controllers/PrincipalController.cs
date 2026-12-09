@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace D_DProyect.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("[controller]")]
     [Authorize]
